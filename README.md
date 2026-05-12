@@ -6,6 +6,14 @@ A self-contained browser app that recommends relevant jobs from a resume and est
 
 Open `index.html` in a browser.
 
+## Code Structure
+
+- `app.js` wires the app together and handles user actions.
+- `data.js` stores sample jobs and the skill catalog.
+- `fileExtractor.js` reads TXT, PDF, and DOCX uploads.
+- `analysis.js` parses jobs, builds the resume profile, and scores recommendations.
+- `ui.js` updates the page, summary metrics, upload messages, and result cards.
+
 ## How it works
 
 - Paste resume text or upload a TXT, MD, CSV, JSON, PDF, or DOCX file.
