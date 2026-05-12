@@ -131,7 +131,8 @@ h2 {
 .panel,
 .results-area,
 .preferences,
-.summary-strip {
+.summary-strip,
+.tailored-panel {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -208,6 +209,67 @@ input[type="range"] {
   grid-template-columns: repeat(4, 1fr);
   margin-top: 16px;
   overflow: hidden;
+}
+
+.tailored-panel {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.resume-preview {
+  max-height: 620px;
+  margin-top: 14px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 26px;
+  color: #111827;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.resume-preview .resume-name {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.resume-preview .resume-contact {
+  margin: 5px 0 12px;
+  color: #374151;
+  text-align: center;
+}
+
+.resume-preview .resume-section-title {
+  margin: 14px 0 7px;
+  border-bottom: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resume-preview p {
+  margin-bottom: 6px;
+}
+
+.resume-preview ul {
+  margin: 0 0 8px 20px;
+  padding: 0;
+}
+
+.resume-preview li {
+  margin-bottom: 4px;
+}
+
+.resume-preview .resume-project-title {
+  margin-bottom: 3px;
+  font-weight: 900;
 }
 
 .summary-strip div {
@@ -371,6 +433,23 @@ input[type="range"] {
 .tag.missing {
   background: #fff1e8;
   color: #9a5617;
+}
+
+.tailor-action {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #edf5f2;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.tailor-action:hover {
+  border-color: var(--accent-dark);
+  background: #dcefeb;
 }
 
 .empty-state {

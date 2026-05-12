@@ -15,10 +15,43 @@ window.JobSearchUI = (() => {
     jobsFile: document.querySelector("#jobsFile"),
     resumeStatus: document.querySelector("#resumeStatus"),
     jobsStatus: document.querySelector("#jobsStatus"),
+    tailoredPanel: document.querySelector("#tailoredPanel"),
+    tailoredMeta: document.querySelector("#tailoredMeta"),
+    tailoredPreview: document.querySelector("#tailoredPreview"),
+    downloadDocBtn: document.querySelector("#downloadDocBtn"),
+    downloadTxtBtn: document.querySelector("#downloadTxtBtn"),
     template: document.querySelector("#jobCardTemplate")
   };
 
-  function bindEvents({ onAnalyze, onLoadSamples, onFileUpload, onRender }) {
+  let currentTailoredResume = null;
+  let tailorHandler = () => {};
+
+  function resetPage() {
+    currentTailoredResume = null;
+    elements.resumeInput.value = "";
+    elements.jobsInput.value = "";
+    elements.targetRole.value = "";
+    elements.locationPref.value = "";
+    elements.minimumMatch.value = "35";
+    elements.minimumMatchValue.textContent = "35%";
+    elements.sortMode.value = "score";
+    elements.resumeFile.value = "";
+    elements.jobsFile.value = "";
+    elements.resumeStatus.textContent = "";
+    elements.jobsStatus.textContent = "";
+    elements.resumeStatus.classList.remove("error");
+    elements.jobsStatus.classList.remove("error");
+    elements.resultsList.innerHTML = "";
+    elements.insights.textContent = "Add a resume and job descriptions, then run the analysis.";
+    elements.tailoredPanel.hidden = true;
+    elements.tailoredMeta.textContent = "";
+    elements.tailoredPreview.innerHTML = "";
+    updateSummary({ skills: [] }, []);
+  }
+
+  function bindEvents({ onAnalyze, onLoadSamples, onFileUpload, onRender, onTailor }) {
+    tailorHandler = onTailor;
+
     elements.minimumMatch.addEventListener("input", () => {
       elements.minimumMatchValue.textContent = `${elements.minimumMatch.value}%`;
       onRender();
@@ -29,6 +62,8 @@ window.JobSearchUI = (() => {
     elements.sortMode.addEventListener("change", onRender);
     elements.resumeFile.addEventListener("change", (event) => onFileUpload(event, "resume"));
     elements.jobsFile.addEventListener("change", (event) => onFileUpload(event, "jobs"));
+    elements.downloadDocBtn.addEventListener("click", () => downloadTailoredResume("doc"));
+    elements.downloadTxtBtn.addEventListener("click", () => downloadTailoredResume("txt"));
   }
 
   function getInputs() {
@@ -125,8 +160,35 @@ window.JobSearchUI = (() => {
       card.querySelector(".reason-list").innerHTML = job.reasons.map((reason) => `<p>${escapeHtml(reason)}</p>`).join("");
       card.querySelector(".matched-skills").innerHTML = labelTags("Matched", job.matchedSkills, false);
       card.querySelector(".missing-skills").innerHTML = labelTags("Gap", job.missingSkills.slice(0, 8), true);
+      card.querySelector(".tailor-action").addEventListener("click", () => tailorHandler(job.id));
       elements.resultsList.appendChild(card);
     });
+  }
+
+  function showTailoredResume(tailoredResume, job) {
+    currentTailoredResume = tailoredResume;
+    elements.tailoredPanel.hidden = false;
+    elements.tailoredMeta.textContent = `Created for ${job.title} at ${job.company}. Review before submitting.`;
+    elements.tailoredPreview.innerHTML = tailoredResume.previewHtml;
+    elements.tailoredPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function downloadTailoredResume(format) {
+    if (!currentTailoredResume) return;
+
+    const isDoc = format === "doc";
+    const content = isDoc ? currentTailoredResume.html : currentTailoredResume.text;
+    const extension = isDoc ? "doc" : "txt";
+    const type = isDoc ? "application/msword;charset=utf-8" : "text/plain;charset=utf-8";
+    const blob = new Blob([content], { type });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = `${currentTailoredResume.fileName}.${extension}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(link.href);
   }
 
   function getSortKey(sortMode) {
@@ -155,11 +217,13 @@ window.JobSearchUI = (() => {
     clearFileInput,
     getInputs,
     renderResults,
+    resetPage,
     setSampleJobs,
     setUploadedText,
     showNeedsJobs,
     showNeedsResume,
     showSampleJobsLoaded,
+    showTailoredResume,
     showUploadError,
     showUploadReading,
     updateSummary

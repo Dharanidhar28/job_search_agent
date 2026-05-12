@@ -28,6 +28,7 @@
             </div>
             <textarea
               id="resumeInput"
+              autocomplete="off"
               spellcheck="true"
               placeholder="Paste the candidate resume here: skills, work history, projects, education, preferred roles, and location."
             ></textarea>
@@ -47,6 +48,7 @@
             </div>
             <textarea
               id="jobsInput"
+              autocomplete="off"
               spellcheck="true"
               placeholder="Paste job descriptions here. Separate multiple jobs with a line containing ---"
             ></textarea>
@@ -57,11 +59,11 @@
         <section class="preferences" aria-label="Candidate preferences">
           <label>
             Target role
-            <input id="targetRole" type="text" placeholder="e.g. Python developer, data analyst, frontend engineer" />
+            <input id="targetRole" type="text" autocomplete="off" placeholder="e.g. Python developer, data analyst, frontend engineer" />
           </label>
           <label>
             Preferred location
-            <input id="locationPref" type="text" placeholder="e.g. remote, Bengaluru, Pune, United States" />
+            <input id="locationPref" type="text" autocomplete="off" placeholder="e.g. remote, Bengaluru, Pune, United States" />
           </label>
           <label>
             Minimum match
@@ -87,6 +89,20 @@
             <span id="avgHireChance">0%</span>
             <p>Avg hire chance</p>
           </div>
+        </section>
+
+        <section id="tailoredPanel" class="tailored-panel" aria-label="Tailored resume" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2>Tailored Resume</h2>
+              <p id="tailoredMeta" class="upload-status"></p>
+            </div>
+            <div class="inline-actions">
+              <button id="downloadDocBtn" class="ghost-action" type="button">Download Word Resume</button>
+              <button id="downloadTxtBtn" class="ghost-action" type="button">Download TXT</button>
+            </div>
+          </div>
+          <div id="tailoredPreview" class="resume-preview"></div>
         </section>
       </section>
 
@@ -123,6 +139,7 @@
         <div class="reason-list"></div>
         <div class="tag-row matched-skills"></div>
         <div class="tag-row missing-skills"></div>
+        <button class="tailor-action" type="button">Tailor Resume</button>
       </article>
     </template>
 
@@ -131,6 +148,7 @@
     <script src="data.js"></script>
     <script src="fileExtractor.js"></script>
     <script src="analysis.js"></script>
+    <script src="resumeTailor.js"></script>
     <script src="ui.js"></script>
     <script src="app.js"></script>
   </body>

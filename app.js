@@ -1,17 +1,19 @@
 const { sampleJobs } = window.JobSearchData;
 const { configurePdfWorker, extractFileText, isSupportedUpload } = window.JobSearchFiles;
 const { buildProfile, parseJobs, scoreJob } = window.JobSearchAnalysis;
+const { tailorResume } = window.JobSearchTailor;
 const ui = window.JobSearchUI;
 
 let latestResults = [];
 
 configurePdfWorker();
-ui.setSampleJobs(sampleJobs);
+ui.resetPage();
 ui.bindEvents({
   onAnalyze: runAnalysis,
   onLoadSamples: loadSampleJobs,
   onFileUpload: handleFileUpload,
-  onRender: renderResults
+  onRender: renderResults,
+  onTailor: handleTailorResume
 });
 runAnalysis();
 
@@ -77,4 +79,14 @@ function runAnalysis() {
 
 function renderResults() {
   ui.renderResults(latestResults);
+}
+
+function handleTailorResume(jobId) {
+  const inputs = ui.getInputs();
+  const job = latestResults.find((result) => result.id === jobId);
+
+  if (!job || !inputs.resume) return;
+
+  const tailoredResume = tailorResume(inputs.resume, job);
+  ui.showTailoredResume(tailoredResume, job);
 }
