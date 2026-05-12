@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Search Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Resume-driven job matching</p>
+            <h1>Job Search Agent</h1>
+          </div>
+          <button id="analyzeBtn" class="primary-action" type="button">Analyze Jobs</button>
+        </header>
+
+        <section class="panels" aria-label="Job search inputs">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Resume</h2>
+              <label class="file-button">
+                Upload
+                <input id="resumeFile" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" />
+              </label>
+            </div>
+            <textarea
+              id="resumeInput"
+              spellcheck="true"
+              placeholder="Paste the candidate resume here: skills, work history, projects, education, preferred roles, and location."
+            ></textarea>
+            <p id="resumeStatus" class="upload-status"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Job Pool</h2>
+              <div class="inline-actions">
+                <button id="loadSampleBtn" class="ghost-action" type="button">Samples</button>
+                <label class="file-button">
+                  Import
+                  <input id="jobsFile" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" />
+                </label>
+              </div>
+            </div>
+            <textarea
+              id="jobsInput"
+              spellcheck="true"
+              placeholder="Paste job descriptions here. Separate multiple jobs with a line containing ---"
+            ></textarea>
+            <p id="jobsStatus" class="upload-status"></p>
+          </div>
+        </section>
+
+        <section class="preferences" aria-label="Candidate preferences">
+          <label>
+            Target role
+            <input id="targetRole" type="text" placeholder="e.g. Python developer, data analyst, frontend engineer" />
+          </label>
+          <label>
+            Preferred location
+            <input id="locationPref" type="text" placeholder="e.g. remote, Bengaluru, Pune, United States" />
+          </label>
+          <label>
+            Minimum match
+            <input id="minimumMatch" type="range" min="0" max="100" value="35" />
+            <span id="minimumMatchValue">35%</span>
+          </label>
+        </section>
+
+        <section class="summary-strip" aria-label="Analysis summary">
+          <div>
+            <span id="resumeSkillCount">0</span>
+            <p>Resume skills</p>
+          </div>
+          <div>
+            <span id="jobsAnalyzed">0</span>
+            <p>Jobs analyzed</p>
+          </div>
+          <div>
+            <span id="bestMatch">0%</span>
+            <p>Best match</p>
+          </div>
+          <div>
+            <span id="avgHireChance">0%</span>
+            <p>Avg hire chance</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="results-area" aria-live="polite">
+        <div class="results-header">
+          <h2>Recommended Jobs</h2>
+          <select id="sortMode" aria-label="Sort recommendations">
+            <option value="score">Best match</option>
+            <option value="hire">Hiring chance</option>
+            <option value="interest">Likely interest</option>
+          </select>
+        </div>
+        <div id="insights" class="insights">
+          Add a resume and job descriptions, then run the analysis.
+        </div>
+        <div id="resultsList" class="results-list"></div>
+      </aside>
+    </main>
+
+    <template id="jobCardTemplate">
+      <article class="job-card">
+        <div class="job-card-top">
+          <div>
+            <h3></h3>
+            <p class="company"></p>
+          </div>
+          <div class="score-ring" aria-label="Match score"><span></span></div>
+        </div>
+        <div class="metrics">
+          <div><strong class="hire-score"></strong><span>Hire chance</span></div>
+          <div><strong class="interest-score"></strong><span>Likely interest</span></div>
+          <div><strong class="skill-score"></strong><span>Skill fit</span></div>
+        </div>
+        <div class="reason-list"></div>
+        <div class="tag-row matched-skills"></div>
+        <div class="tag-row missing-skills"></div>
+      </article>
+    </template>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
